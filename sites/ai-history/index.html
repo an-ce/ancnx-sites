@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工智能发展史 · 从神经元模型到大模型时代</title>
+<meta name="description" content="一条时间线，梳理人工智能从 1943 年 MP 神经元模型到大模型与智能体时代的八十余年。">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-soft: #11141c;
+    --card: #161a24;
+    --line: #262c3a;
+    --text: #e7eaf3;
+    --muted: #9aa3b8;
+    --dim: #6b7488;
+    --accent: #7c9cff;
+    --accent-2: #62e6c4;
+    --warm: #ffb86b;
+    --danger: #ff7a8a;
+    --radius: 14px;
+    --maxw: 900px;
+    --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(124, 156, 255, .16), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(98, 230, 196, .10), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- 顶部 ---------- */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0 8px;
+    font-size: 14px;
+  }
+
+  .topbar a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+
+  .topbar a:hover { color: var(--accent); border-color: var(--accent); }
+
+  header.hero {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    border: 1px solid rgba(98, 230, 196, .35);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 6.2vw, 58px);
+    line-height: 1.16;
+    margin: 0 0 18px;
+    letter-spacing: -.02em;
+    font-weight: 700;
+  }
+
+  h1 .grad {
+    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lede {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .stat {
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .stat b {
+    display: block;
+    font-size: 26px;
+    letter-spacing: -.02em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat span { font-size: 13px; color: var(--dim); }
+
+  /* ---------- 时间线 ---------- */
+  .timeline {
+    position: relative;
+    margin-top: 56px;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2) 55%, transparent);
+    opacity: .35;
+  }
+
+  .era { position: relative; margin-bottom: 54px; }
+
+  .era::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(124, 156, 255, .12);
+  }
+
+  .era.winter::before { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(255, 122, 138, .12); }
+  .era.now::before { border-color: var(--accent-2); box-shadow: 0 0 0 4px rgba(98, 230, 196, .14); }
+
+  .era-head { margin-bottom: 18px; }
+
+  .era-year {
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .era-title {
+    font-size: clamp(21px, 3.4vw, 26px);
+    margin: 4px 0 6px;
+    letter-spacing: -.01em;
+  }
+
+  .era-desc { color: var(--muted); font-size: 15px; margin: 0; }
+
+  .items {
+    display: grid;
+    gap: 12px;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    transition: border-color .2s, transform .2s, background .2s;
+  }
+
+  .item:hover {
+    border-color: rgba(124, 156, 255, .45);
+    background: #191e2a;
+    transform: translateY(-1px);
+  }
+
+  .item .yr {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  .era.winter .item .yr { color: var(--danger); }
+  .era.now .item .yr { color: var(--accent-2); }
+
+  .item h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .item p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .item p em {
+    color: var(--dim);
+    font-style: normal;
+    font-size: 13px;
+  }
+
+  /* ---------- 结语 ---------- */
+  .takeaways {
+    margin-top: 60px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(124,156,255,.07), rgba(255,255,255,.01));
+    border-radius: 18px;
+    padding: 30px;
+  }
+
+  .takeaways h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    letter-spacing: -.01em;
+  }
+
+  .takeaways > p { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pillar h3 { margin: 0 0 6px; font-size: 15px; color: var(--warm); }
+  .pillar p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 13.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: space-between;
+  }
+
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 0 18px 72px; }
+    .stats, .pillars { grid-template-columns: 1fr; }
+    .timeline { padding-left: 24px; }
+    .era::before { left: -24px; width: 13px; height: 13px; }
+    .item { grid-template-columns: 1fr; gap: 2px; }
+    .item .yr { font-size: 15px; }
+    .takeaways { padding: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .item { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">1943 — 今天</span>
+    <h1>人工智能<span class="grad">发展史</span></h1>
+    <p class="lede">
+      八十多年里，这门学科被反复宣告「即将成功」，也两次跌入寒冬。
+      它真正的进展，来自三条线缓慢而确定的叠加：算法、算力、数据。
+    </p>
+
+    <div class="stats">
+      <div class="stat"><b>1956</b><span>「人工智能」被正式命名</span></div>
+      <div class="stat"><b>2 次</b><span>行业寒冬与随后的复兴</span></div>
+      <div class="stat"><b>2012</b><span>深度学习引爆的分水岭</span></div>
+    </div>
+  </header>
+
+  <main class="timeline">
+
+    <!-- 1 -->
+    <section class="era">
+      <div class="era-head">
+        <div class="era-year">1943 — 1955</div>
+        <h2 class="era-title">思想的奠基</h2>
+        <p class="era-desc">在计算机诞生之前，人们已经开始追问：机器能否思考？</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">1943</div>
+          <div>
+            <h3>MP 神经元模型</h3>
+            <p>麦卡洛克与皮茨用数学描述神经元：输入加权求和，超过阈值就输出。这是人工神经网络最早的理论雏形。<em>McCulloch &amp; Pitts</em></p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1950</div>
+          <div>
+            <h3>图灵提出「模仿游戏」</h3>
+            <p>《计算机器与智能》开篇直接设问：机器能思考吗？他绕开定义之争，用一场对话测试来回答，这就是后来的图灵测试。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1956</div>
+          <div>
+            <h3>达特茅斯会议</h3>
+            <p>麦卡锡、明斯基、香农、罗切斯特等人齐聚达特茅斯，正式提出 “Artificial Intelligence” 一词，学科由此诞生。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="era">
+      <div class="era-head">
+        <div class="era-year">1956 — 1974</div>
+        <h2 class="era-title">早期的狂热</h2>
+        <p class="era-desc">研究者相信，二十年之内机器就能做人能做的一切。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">1957</div>
+          <div>
+            <h3>感知机</h3>
+            <p>罗森布拉特提出感知机，第一次让机器从数据中「学习」权重，并用硬件实现。神经网络研究由此兴起。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1958</div>
+          <div>
+            <h3>LISP 语言</h3>
+            <p>麦卡锡设计 LISP，符号处理有了专门的工具，此后三十年它都是 AI 研究的主力语言。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1965</div>
+          <div>
+            <h3>ELIZA：第一个聊天程序</h3>
+            <p>魏泽鲍姆用模式匹配让程序扮演心理治疗师。用户明知道对面是程序，仍会投入情感——「ELIZA 效应」从此得名。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1969</div>
+          <div>
+            <h3>《感知机》泼下冷水</h3>
+            <p>明斯基与佩珀特严格证明单层感知机连异或都无法表示，神经网络研究被按下暂停键近二十年。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="era winter">
+      <div class="era-head">
+        <div class="era-year">1974 — 1980</div>
+        <h2 class="era-title">第一次寒冬</h2>
+        <p class="era-desc">承诺落空，经费被砍，研究几乎停摆。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">1973</div>
+          <div>
+            <h3>莱特希尔报告</h3>
+            <p>英国政府委托的评估指出 AI 未能兑现承诺，建议大幅削减支持，英国 AI 研究随之陷入低谷。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1970s</div>
+          <div>
+            <h3>算力与常识的双重瓶颈</h3>
+            <p>那时的机器内存以 KB 计，真实世界的常识又无法穷举规则。符号主义撞上了第一堵墙。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="era">
+      <div class="era-head">
+        <div class="era-year">1980 — 1987</div>
+        <h2 class="era-title">专家系统与复兴</h2>
+        <p class="era-desc">把专家知识写成规则，AI 第一次真正赚到了钱。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">1980</div>
+          <div>
+            <h3>XCON 专家系统</h3>
+            <p>DEC 用它为 VAX 计算机配置订单，每年节省数千万美元。专家系统成为企业愿意付费的第一个 AI 产品。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1982</div>
+          <div>
+            <h3>霍普菲尔德网络</h3>
+            <p>用能量函数解释神经网络的稳定记忆，物理学家入场，神经网络重新获得学术尊重。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1986</div>
+          <div>
+            <h3>反向传播算法</h3>
+            <p>鲁梅尔哈特、辛顿、威廉姆斯系统化推广反向传播，多层网络终于可以训练——今天所有深度学习的地基。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="era winter">
+      <div class="era-head">
+        <div class="era-year">1987 — 1993</div>
+        <h2 class="era-title">第二次寒冬</h2>
+        <p class="era-desc">LISP 机被通用工作站取代，专家系统维护成本失控。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">1987</div>
+          <div>
+            <h3>专用硬件市场崩塌</h3>
+            <p>Symbolics 等 LISP 机厂商迅速衰落，价值数亿美元的产业一夜蒸发，AI 再次被贴上「过度承诺」的标签。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="era">
+      <div class="era-head">
+        <div class="era-year">1993 — 2011</div>
+        <h2 class="era-title">统计学习与专用智能</h2>
+        <p class="era-desc">不再追求通用智能，转而用数据把单一任务做到超越人类。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">1997</div>
+          <div>
+            <h3>深蓝战胜卡斯帕罗夫</h3>
+            <p>IBM 深蓝以 3.5 : 2.5 击败国际象棋世界冠军，机器第一次在人类智力竞技的巅峰项目上取胜。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">1998</div>
+          <div>
+            <h3>LeNet-5 与卷积网络</h3>
+            <p>杨立昆用它识别手写数字，卷积网络在邮政与银行系统落地——深度学习其实早已在工业界默默工作。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2005</div>
+          <div>
+            <h3>Stanley 驶完沙漠</h3>
+            <p>斯坦福的无人车在 DARPA 挑战赛中自主跑完 212 公里，机器人从实验室走向真实道路。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2009</div>
+          <div>
+            <h3>ImageNet</h3>
+            <p>李飞飞团队发布百万级标注图像数据集，为几年后的深度学习爆发准备好了燃料。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="era">
+      <div class="era-head">
+        <div class="era-year">2012 — 2017</div>
+        <h2 class="era-title">深度学习革命</h2>
+        <p class="era-desc">GPU + 大数据 + 多层网络，三件事同时到位。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">2012</div>
+          <div>
+            <h3>AlexNet 夺冠</h3>
+            <p>在 ImageNet 竞赛中把错误率从 26% 降到 15%，用两块 GPU 训练。整个领域从此转向深度学习。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2014</div>
+          <div>
+            <h3>生成对抗网络 GAN</h3>
+            <p>古德费洛让生成器与判别器互相博弈，机器第一次能「凭空」生成逼真的图像。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2016</div>
+          <div>
+            <h3>AlphaGo 击败李世石</h3>
+            <p>围棋曾被认为还要十年才能攻克。深度网络加蒙特卡洛树搜索，以 4 : 1 取胜，第二局那手「第 37 手」震动了棋界。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2017</div>
+          <div>
+            <h3>Transformer</h3>
+            <p>《Attention Is All You Need》用自注意力取代循环结构，让训练可以大规模并行——大模型时代的起点。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="era now">
+      <div class="era-head">
+        <div class="era-year">2018 — 2022</div>
+        <h2 class="era-title">大模型时代</h2>
+        <p class="era-desc">规模本身开始产生新能力，语言成为通向通用智能的入口。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">2018</div>
+          <div>
+            <h3>BERT 与 GPT-1</h3>
+            <p>预训练 + 微调成为标准范式。一个模型先读遍文本，再适配具体任务，效果远超从零训练。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2020</div>
+          <div>
+            <h3>GPT-3：1750 亿参数</h3>
+            <p>不微调、只给几个例子就能完成任务。人们第一次看到「涌现能力」这个词被认真讨论。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2021</div>
+          <div>
+            <h3>CLIP 与扩散模型</h3>
+            <p>图像与文字进入同一个语义空间；扩散模型让「用一句话画一幅画」变得稳定可用。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2022</div>
+          <div>
+            <h3>ChatGPT 发布</h3>
+            <p>五天用户破百万，两个月月活破亿，成为历史上增长最快的消费级应用。AI 从技术圈走进普通人的日常。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="era now">
+      <div class="era-head">
+        <div class="era-year">2023 — 今天</div>
+        <h2 class="era-title">多模态与智能体</h2>
+        <p class="era-desc">模型开始看、听、说、动手，从「回答问题」转向「完成任务」。</p>
+      </div>
+      <div class="items">
+        <article class="item">
+          <div class="yr">2023</div>
+          <div>
+            <h3>GPT-4 与开源追赶</h3>
+            <p>多模态理解成为标配；Llama 2 等开放权重模型让研究和私有部署的门槛骤降。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2024</div>
+          <div>
+            <h3>推理模型与长上下文</h3>
+            <p>让模型在回答前先「思考」，在数学、代码等硬任务上大幅提升；上下文窗口从几千扩展到百万级。</p>
+          </div>
+        </article>
+        <article class="item">
+          <div class="yr">2025</div>
+          <div>
+            <h3>智能体与 AI 编程</h3>
+            <p>模型开始自主使用工具、读写代码库、完成任务闭环。「写代码的 AI」成为软件行业最直接的生产力变化。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section class="takeaways">
+    <h2>八十余年，其实是三条线</h2>
+    <p>每一次浪潮都不是因为某个绝妙想法，而是三件事同时变得便宜。</p>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>算法</h3>
+        <p>从感知机到反向传播，再到 Transformer。结构决定能力上限。</p>
+      </div>
+      <div class="pillar">
+        <h3>算力</h3>
+        <p>GPU 把训练时间从数月压到数天。寒冬往往发生在算力不够的时候。</p>
+      </div>
+      <div class="pillar">
+        <h3>数据</h3>
+        <p>互联网与 ImageNet 提供了燃料。没有数据，再好的模型也只能空转。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>内容为科普性梳理，年份与事件以公开史料为准。</span>
+  </footer>
+
+</div>
+</body>
+</html>
